@@ -1,0 +1,50 @@
+[workspace]
+members = ["crates/octolab-github", "crates/octolab-jsd"]
+default-members = [".", "crates/octolab-github", "crates/octolab-jsd"]
+resolver = "3"
+
+[package]
+name = "octolab"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "A local-first GitHub App webhook development workbench"
+default-run = "octolab"
+publish = false
+
+[features]
+default = ["desktop"]
+desktop = ["dep:gpui", "dep:gpui_platform"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive", "env"] }
+directories = "6.0"
+gpui = { version = "0.3", optional = true }
+gpui_platform = { version = "0.3", optional = true }
+hex = "0.4"
+hmac = "0.13"
+octolab-github = { path = "crates/octolab-github" }
+octolab-jsd = { path = "crates/octolab-jsd" }
+redb = "5.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+tempfile = "3.27"
+tokio = { version = "1.53", features = ["macros", "rt-multi-thread", "time", "net", "io-util"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+url = "2.5"
+zeroize = "1.9"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["sync-secret-service", "crypto-rust"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["apple-native"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["windows-native"] }
+
+[lints.rust]
+unsafe_code = "forbid"
