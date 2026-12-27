@@ -1,0 +1,12 @@
+/target/
+/.codex/
+/.env
+/.env.*
+!/.env.example
+/.idea/
+*.swp
+*.tmp
+*.pem
+*.redb
+webhook-secret.txt
+/fixture-*.json
